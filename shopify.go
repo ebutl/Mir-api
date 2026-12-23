@@ -3277,12 +3277,15 @@ func handleHealth(w http.ResponseWriter, r *http.Request) {
 }
 
 func main() {
-        port := "3000"
-        mux := http.NewServeMux()
-        mux.HandleFunc("/check", handleCheck)
-        mux.HandleFunc("/health", handleHealth)
-        fmt.Printf("ironhawk909 checker listening on :%s\n", port)
-        if err := http.ListenAndServe(":"+port, mux); err != nil {
-                panic(err)
-        }
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "3000"
+	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("/check", handleCheck)
+	mux.HandleFunc("/health", handleHealth)
+	fmt.Printf("ironhawk909 checker listening on :%s\n", port)
+	if err := http.ListenAndServe(":"+port, mux); err != nil {
+		panic(err)
+	}
 }
