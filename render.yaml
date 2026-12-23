@@ -3,7 +3,7 @@ services:
     name: shopify-checker
     runtime: go
     plan: free
-    buildCommand: go build -o bin/app .
+    buildCommand: go mod tidy && go build -o bin/app .
     startCommand: ./bin/app
     healthCheckPath: /health
     envVars:
