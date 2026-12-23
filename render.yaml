@@ -1,13 +1,10 @@
 services:
   - type: web
-    name: shopify-checker
+    name: checkout-api
     runtime: go
-    plan: free
-    buildCommand: go mod tidy && go build -o bin/app .
-    startCommand: ./bin/app
-    healthCheckPath: /health
+    buildCommand: go build -o app .
+    startCommand: ./app
     envVars:
-      - key: WORKERS_CAP
-        value: "2000"
-      - key: GQL_PATH
-        value: "/checkouts/internal/graphql"
+      - key: PORT
+        value: 10000
+    plan: free
