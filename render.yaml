@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: shopify-checker
+    runtime: go
+    plan: free
+    buildCommand: go build -o bin/app .
+    startCommand: ./bin/app
+    healthCheckPath: /health
+    envVars:
+      - key: WORKERS_CAP
+        value: "2000"
+      - key: GQL_PATH
+        value: "/checkouts/internal/graphql"
